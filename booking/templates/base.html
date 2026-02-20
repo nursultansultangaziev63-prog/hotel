@@ -1,0 +1,51 @@
+{% load static site_i18n %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE|default:'ru' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% tr 'site_name' %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <a href="{% url 'index' %}" class="logo">{% tr 'site_name' %}</a>
+        <div class="header-actions">
+            <nav>
+                <a href="{% url 'index' %}">{% tr 'nav_rooms' %}</a>
+                <a href="{% url 'about' %}">{% tr 'nav_about' %}</a>
+                <a href="{% url 'contact' %}">{% tr 'nav_contact' %}</a>
+                <a href="{% url 'cart_detail' %}" class="nav-cart-link">
+                    {% tr 'nav_cart' %}
+                    {% if cart_item_count %}
+                        <span class="cart-counter">{{ cart_item_count }}</span>
+                    {% endif %}
+                </a>
+            </nav>
+            <form action="{% url 'set_language' %}" method="post" class="lang-switcher">
+                {% csrf_token %}
+                <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                <label for="language-select">{% tr 'language' %}</label>
+                <select id="language-select" name="language" onchange="this.form.submit()">
+                    <option value="ru" {% if request.LANGUAGE_CODE|slice:":2" == 'ru' %}selected{% endif %}>Русский</option>
+                    <option value="ky" {% if request.LANGUAGE_CODE|slice:":2" == 'ky' %}selected{% endif %}>Кыргызча</option>
+                </select>
+            </form>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="container">
+        &copy; 2026 {% tr 'site_name' %}. {% tr 'all_rights_reserved' %}
+    </div>
+</footer>
+
+</body>
+</html>

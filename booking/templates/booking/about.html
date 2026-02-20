@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static site_i18n %}
+
+{% block title %}{% tr 'about_us' %} - {% tr 'site_name' %}{% endblock %}
+
+{% block content %}
+<div class="about-page">
+    <section class="about-hero">
+        <h1 class="page-title">{% tr 'about_hotel_title' %}</h1>
+        <p class="about-intro">{% tr 'about_intro' %}</p>
+    </section>
+
+    <section class="about-images">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" alt="{% tr 'site_name' %}">
+        </div>
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="{% tr 'room_placeholder' %}">
+        </div>
+    </section>
+
+    <section class="about-features">
+        <div class="feature">
+            <div class="feature-icon">24/7</div>
+            <h3>{% tr 'premium_service' %}</h3>
+            <p>{% tr 'premium_service_text' %}</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">CITY</div>
+            <h3>{% tr 'prime_location' %}</h3>
+            <p>{% tr 'prime_location_text' %}</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">COMFORT</div>
+            <h3>{% tr 'comfort_first' %}</h3>
+            <p>{% tr 'comfort_first_text' %}</p>
+        </div>
+    </section>
+
+    <section class="about-cta">
+        <p>{% tr 'ready_for_luxury' %}</p>
+        <a href="{% url 'index' %}" class="btn">{% tr 'view_our_rooms' %}</a>
+    </section>
+</div>
+{% endblock %}

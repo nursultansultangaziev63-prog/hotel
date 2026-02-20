@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static site_i18n %}
+
+{% block title %}{% tr 'checkout_title' %} - {% tr 'site_name' %}{% endblock %}
+
+{% block content %}
+<div class="checkout-page">
+    <h1 class="page-title">{% tr 'checkout_title' %}</h1>
+    <p class="checkout-intro">{% tr 'checkout_intro' %}</p>
+
+    <div class="checkout-list">
+        {% for item in items %}
+            <div class="checkout-item">
+                <div class="checkout-item-info">
+                    <h3>{% tr 'room_with_number' number=item.room.number %}</h3>
+                    <p>{{ item.room.hotel.name }}</p>
+                </div>
+                <div class="checkout-item-actions">
+                    <span class="price">${{ item.line_total }}</span>
+                    <a href="{% url 'book_room' item.room.id %}" class="btn">{% tr 'continue_booking' %}</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="checkout-footer">
+        <div class="detail-row total-row">
+            <span class="detail-label">{% tr 'total_price' %}</span>
+            <span class="detail-value total-price">${{ total_price }}</span>
+        </div>
+        <a href="{% url 'cart_detail' %}" class="btn btn-secondary">{% tr 'back_to_cart' %}</a>
+    </div>
+</div>
+{% endblock %}

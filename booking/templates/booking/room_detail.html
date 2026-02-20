@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static site_i18n %}
+
+{% block title %}{% tr 'room_with_number' number=room.number %} - {% tr 'site_name' %}{% endblock %}
+
+{% block content %}
+<div class="room-detail">
+    <div class="room-detail-image">
+        {% if room.image %}
+            <img src="{{ room.image.url }}" alt="{% tr 'room_with_number' number=room.number %}">
+        {% else %}
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80" alt="{% tr 'room_placeholder' %}">
+        {% endif %}
+    </div>
+
+    <div class="room-detail-content">
+        <h1 class="page-title">{% tr 'room_with_number' number=room.number %}</h1>
+        <p class="room-hotel">{{ room.hotel.name }}</p>
+
+        <div class="room-price-block">
+            <span class="price">${{ room.price }}</span>
+            <span class="price-period">{% tr 'per_night' %}</span>
+        </div>
+
+        <div class="room-description">
+            <h3>{% tr 'description' %}</h3>
+            <p>
+                {% if room.hotel.description %}
+                    {{ room.hotel.description }}
+                {% else %}
+                    {% tr 'default_room_description' %}
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="room-amenities">
+            <h3>{% tr 'amenities' %}</h3>
+            <ul class="amenities-list">
+                <li>{% tr 'amenity_king_bed' %}</li>
+                <li>{% tr 'amenity_wifi' %}</li>
+                <li>{% tr 'amenity_ac' %}</li>
+                <li>{% tr 'amenity_tv' %}</li>
+                <li>{% tr 'amenity_bathroom' %}</li>
+                <li>{% tr 'amenity_coffee' %}</li>
+                <li>{% tr 'amenity_toiletries' %}</li>
+                <li>{% tr 'amenity_safe' %}</li>
+            </ul>
+        </div>
+
+        <div class="room-status">
+            {% if room.is_available %}
+                <span class="status-badge available">{% tr 'available' %}</span>
+            {% else %}
+                <span class="status-badge occupied">{% tr 'occupied' %}</span>
+            {% endif %}
+        </div>
+
+        {% if room.is_available %}
+            <div class="room-actions">
+                <a href="{% url 'book_room' room.id %}" class="btn btn-large">{% tr 'book_now' %}</a>
+                <form action="{% url 'cart_add' room.id %}" method="post" class="inline-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" class="btn btn-large btn-secondary">{% tr 'add_to_cart' %}</button>
+                </form>
+            </div>
+        {% else %}
+            <button class="btn btn-disabled" disabled>{% tr 'not_available' %}</button>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
